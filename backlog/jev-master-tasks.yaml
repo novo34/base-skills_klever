@@ -1384,12 +1384,23 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-005, PLT-008, FND-034, FND-035]
+    operator_authorization:
+      authorized_task_id: "PLT-040"
+      source: "chat"
+      decision: "general delegation given after the assistant asked to treat PLT-040 as accepted once PR 59 was merged: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Natural-language work orders persist IntentBrief with ambiguity, change radius, documentation depth and clarification state."
       - "AcceptanceContract persists observable criteria, constraints, non-goals, affected requirements and evidence requirements."
       - "Material ambiguity blocks implementation rather than being silently inferred."
+    completion_evidence:
+      - "IntentBrief (criterion 1): append-only storage in https://github.com/novo34/jev-platform/pull/48 (merge e8c1532, migration 0031); new orders require an IntentBrief in https://github.com/novo34/jev-platform/pull/50 (merge a7f4c30); generated from the natural-language request in https://github.com/novo34/jev-platform/pull/51 (merge 8b4d532); clarification as a new version in https://github.com/novo34/jev-platform/pull/52 (merge 38ad42f) and through the API in https://github.com/novo34/jev-platform/pull/59 (merge 623b86f)."
+      - "AcceptanceContract (criterion 2): storage in https://github.com/novo34/jev-platform/pull/48; generation, API routes and R2 minimum risk for LLM-interpreted requests in https://github.com/novo34/jev-platform/pull/54 (merge 740cdb5); contract generated after clarification, with audit events, in https://github.com/novo34/jev-platform/pull/59 (merge 623b86f)."
+      - "Material ambiguity (criterion 3): blocks task creation in https://github.com/novo34/jev-platform/pull/49 (merge 18ed379), unblocks only with a clarified version in https://github.com/novo34/jev-platform/pull/52, and also blocks contract generation in https://github.com/novo34/jev-platform/pull/59. Covered by PostgreSQL tests, including the restricted runtime role."
+      - "Known exceptions at closing: the generators have not run against a real provider (tests use a fake gateway; a real run spends money and needs operator approval), the automatic worker does not execute tasks yet, and orders created before PR 59 have no creation audit event."
+    verified_by: "github-actions:platform-ci:jev-platform-prs-48-52-54-59; greptile-review:jev-platform-prs-48-52-54; codex-review:jev-platform-pr-59; operator-delegation:plt-040-2026-12-24"
 
   - id: PLT-041
     title: "Execution Blueprint, adaptive workflow and context runtime"
