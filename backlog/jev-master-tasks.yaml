@@ -1438,12 +1438,23 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-009, PLT-003, FND-015]
+    operator_authorization:
+      authorized_task_id: "PLT-017"
+      source: "chat"
+      decision: "general delegation to finish JEV development, given after the assistant proposed continuing with PLT-041 and following tasks: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Daily/monthly/task budgets persist."
       - "Hard stop prevents next provider call."
       - "Warnings and stops create notifications/audit."
+    completion_evidence:
+      - "Daily, monthly and task budgets persist (criterion 1): append-only versioned policies in CHF, Europe/Zurich periods, migration 0034 (https://github.com/novo34/jev-platform/pull/66, merge b01a043)."
+      - "Hard stop prevents the next provider call (criterion 2): the maximum cost of every attempt is reserved under a per-project lock before calling; tested for the exact limit, simultaneous calls, retry and fallback with PostgreSQL and simulated providers (PR 66)."
+      - "Warnings and stops create notifications and audit (criterion 3): deduplicated by period, task and policy version (PR 66)."
+      - "Known exceptions at closing: no call to a real provider; no web panel; no API to release an orphan reservation; per-run limits and cost aggregation by client, provider and model are not included. Codex reviewed commit 6ddd6f2; its finding was fixed in eadaf3f, the merged head, which has tests and CI but no second review."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-66; codex-review:jev-platform-pr-66-commit-6ddd6f2; operator-delegation:plt-017-2026-12-24"
 
   - id: PLT-042
     title: "Capability composition and harness adapter runtime"
