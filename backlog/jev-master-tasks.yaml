@@ -1407,8 +1407,13 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-006, PLT-008, PLT-040, FND-044, FND-045, FND-046, FND-047]
+    operator_authorization:
+      authorized_task_id: "PLT-041"
+      source: "chat"
+      decision: "general delegation to finish JEV development, given after the assistant proposed continuing with PLT-041 and following tasks: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "ExecutionBlueprint and PlanRevision persist with revision history."
       - "DAG, resource conflicts and stale blueprint revisions are enforced server-side."
@@ -1417,6 +1422,16 @@ tasks:
       - "Each task type declares a ContextPack token budget (REQ-CTX-009); exceeding it produces a recorded truncation decision or BLOCKED per REQ-CTX-008."
       - "The real token size of the ContextPack sent in each handoff is measured, recorded and compared with the declared budget, using the normalized usage already recorded by the Model Gateway (REQ-CTX-010)."
       - "Minimum scope for context sources: the ContextPack is built only from sources already available at this phase (Project Registry, Work Orders, IntentBrief/AcceptanceContract, repository specs and rules, read-only GitHub reads); sources from later phases (Requirement Graph and Decision Ledger, Reuse Engine, Workspace Engine, budget) are declared item types but not mandatory, and are added later without changing the ContextPack contract."
+    completion_evidence:
+      - "ExecutionBlueprint and PlanRevision with revision history (criterion 1): append-only storage in https://github.com/novo34/jev-platform/pull/62 (merge df0d32e, migration 0033) and service with API routes in https://github.com/novo34/jev-platform/pull/63 (merge f2e4b1e)."
+      - "DAG, resource conflicts and stale revisions enforced server-side (criterion 2): rules in https://github.com/novo34/jev-platform/pull/61 (merge 4e3b8fb); the database rejects a handoff for an old revision or without a READY ContextPack, tested with two concurrent connections (PR 62)."
+      - "AdaptiveWorkflow (criterion 3): compiled from intent, risk, change radius, capabilities and evidence, never dropping a gate (PRs 61 and 63). Budget is only the resulting budget_class; spending limits are PLT-017."
+      - "ContextPack and bounded iterative retrieval with provenance, budget and missing-required state (criterion 4): PRs 61 to 63."
+      - "ContextPack budget per task type, with recorded truncation or BLOCKED (criterion 5): GENERAL 12000 and SYSTEM_INTAKE 4000 tokens; an undeclared type is rejected (PRs 61 and 63)."
+      - "Measured size recorded per pack and compared with the usage normalized by the Model Gateway (criterion 6): https://github.com/novo34/jev-platform/pull/65 (merge 5b378de), tested through the real gateway with a simulated provider and requestId = handoff_id."
+      - "Minimum context sources (criterion 7): project registry, work order, IntentBrief, AcceptanceContract, and repository rules and specification read from GitHub read-only at an exact commit (PR 65)."
+      - "Known exceptions at closing: no executor sends a handoff yet, so criterion 6 has no real data; the pack size is a declared estimate (utf8-bytes-div-2.v1); the GitHub reader has not run against the real GitHub; the product has no gate policy source beyond the minimum by risk; pull requests and checks are not context sources; resource locks and step state belong to the scheduler."
+    verified_by: "github-actions:platform-ci:jev-platform-prs-61-62-63-65; codex-review:jev-platform-prs-61-62-63-65; operator-delegation:plt-041-2026-12-24"
 
   - id: PLT-017
     title: "Budget enforcement integration"
