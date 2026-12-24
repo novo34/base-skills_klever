@@ -1461,13 +1461,25 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-009, PLT-041, FND-048, FND-049]
+    operator_authorization:
+      authorized_task_id: "PLT-042"
+      source: "chat"
+      decision: "general delegation to finish JEV development, given after the assistant proposed continuing with PLT-041 and following tasks: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Authority roles and technical capabilities are separate persistent/runtime concepts."
       - "Harness adapters declare actual runtime capabilities and limitations."
       - "Missing required capability returns typed BLOCKED/UNSUPPORTED."
       - "Harness prompts cannot bypass JEV core authorization, risk, audit or approval."
+    completion_evidence:
+      - "Authority roles and technical capabilities are separate, persistent and applied at runtime (criterion 1): agent_roles, harness_contracts and capability_compositions, migration 0035 (https://github.com/novo34/jev-platform/pull/67, merge 2d68992)."
+      - "Harness contracts are versioned and declare capabilities and limitations, seeded from Foundation 7bdaed7; an adapter can only narrow its contract (criterion 2, PR 67)."
+      - "A missing required capability refuses the handoff with CAPABILITY_UNSUPPORTED or CAPABILITY_BLOCKED, recorded and audited (criterion 3, PR 67)."
+      - "Role, permission ceiling and contracts come only from server records, bounded by the permissions of the requesting user; tested with hostile text (criterion 4, PR 67)."
+      - "Known exceptions at closing: no real harness adapter exists yet (PLT-014), so no harness result has been exercised; the capability-to-permission mapping is Platform policy because Foundation does not declare one; the service, not the database, guarantees that every handoff has a composition."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-67; codex-review:jev-platform-pr-67; operator-delegation:plt-042-2026-12-24"
 
   - id: PLT-014
     title: "Developer Agent real execution"
