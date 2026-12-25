@@ -1534,22 +1534,42 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-003, FND-016]
+    operator_authorization:
+      authorized_task_id: "PLT-018"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Operational events create notifications automatically."
       - "Notifications link to target task/project/staging review."
+    completion_evidence:
+      - "Operational events create notifications in the same transaction through database triggers, migration 0038 (https://github.com/novo34/jev-platform/pull/71, merge b7a5d815f2ef87ecc252c0fee87ce6d094f17aba) (criterion 1)."
+      - "Each notification exposes its target: task, project or staging review, with project-scoped visibility and per-user read state (criterion 2, PR 71)."
+      - "Deployed to JEV Staging on 2026-12-25; the migrator finished and GET /notifications requires a session. No real operational event was exercised there."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-71; codex-review:jev-platform-pr-71; operator-delegation:plt-018-2026-12-24"
 
   - id: PLT-019
     title: "Dashboard MVP"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-005, PLT-007, PLT-008, PLT-018]
+    operator_authorization:
+      authorized_task_id: "PLT-019"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Shows projects, orders, running/blocked tasks, approvals, staging, costs and attention center."
       - "UI consumes API/read models rather than recomputing business state."
+    completion_evidence:
+      - "The initial screen shows projects, orders, running and blocked tasks, approvals, staging, costs and the attention center (https://github.com/novo34/jev-platform/pull/72, merge 6a39be87d2568f9d1f4649a43c4202cf28ed489f) (criterion 1)."
+      - "GET /dashboard counts, groups and decides states in the server; the web client only renders them (criterion 2, PR 72)."
+      - "Checked in Chrome at 1280 and 375 px with fictitious data and deployed to JEV Staging on 2026-12-25. Known exceptions at closing: not checked signed in on staging, with a screen reader or in other browsers."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-72; codex-review:jev-platform-pr-72; operator-delegation:plt-019-2026-12-24"
 
   - id: PLT-020
     title: "Project Control Center UI"
