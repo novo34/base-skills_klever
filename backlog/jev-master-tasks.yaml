@@ -1486,12 +1486,23 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-009, PLT-010, PLT-011, FND-009]
+    operator_authorization:
+      authorized_task_id: "PLT-014"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'; the paid live test in jev-staging-demo, capped at CHF 5, was approved separately on 2026-12-25"
+      date: "2026-12-24"
     acceptance:
       - "Real low-risk task can be implemented and PR opened."
       - "Tests run in workspace."
       - "Cost/audit/traceability recorded."
+    completion_evidence:
+      - "A real R1 task was implemented by the developer agent with anthropic/claude-sonnet-5-6 and its pull request opened through the controlled GitHub path on the first attempt: https://github.com/novo34/jev-staging-demo/pull/1, commit 524dc6b52f29f9b3ad3929661490e825f1b7d167 (criterion 1). Implementation: https://github.com/novo34/jev-platform/pull/68, /pull/69 and /pull/70."
+      - "npm test ran in the isolated Docker workspace with exit code 0 before publishing, and the CI of the pull request passed (criterion 2)."
+      - "The run recorded one model call, CHF 0.028316, its trace and the audited GitHub operations of branch, commit and pull request; no reservation was left open (criterion 3)."
+      - "Known exceptions at closing: one small task, run on the operator's PC against platform commit 8d01e92 with a disposable database whose organization, identity and task transitions were seeded by SQL; retries with the real model, other providers, prompt cache and a server-hosted runner were not exercised. The runner stays off by default."
+    verified_by: "github-actions:jev-staging-demo-pr-1; jev-verifier-run:jev-staging-demo-pr-1-passed; codex-review:jev-platform-prs-68-69-70; operator-delegation:plt-014-2026-12-24"
 
   - id: PLT-013
     title: "Production promotion implementation"
