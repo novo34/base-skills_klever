@@ -1509,12 +1509,23 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-012, FND-028]
+    operator_authorization:
+      authorized_task_id: "PLT-013"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Only approved task/PR promotes to main."
       - "Production deployment is separately gated."
       - "Database migration promotion is explicit."
+    completion_evidence:
+      - "GITHUB_MERGE_PR merges only the exact approved SHA and pull request of an APPROVED task into main, and records the promotion (PROMOTED_TO_MAIN, source commit, pull request, promoted commit, migrations) in the same transaction that sets DONE; migration 0044 makes the database refuse DONE without it (criterion 1). Implementation: https://github.com/novo34/jev-platform/pull/85, merged as 5e78216a2b290ffbba43c030a51250de15ce3b3e."
+      - "Merging queues no job and creates no deployment or environment, which a test asserts; JEV implements no production deployment, and docs/GITHUB_APP.md keeps it as a separate gated step (criterion 2)."
+      - "The exact migration list is confirmed by a person when approving and again when merging, recomputed by the server and stored in the approval and the promotion; an undeterminable list needs its own confirmation (criterion 3)."
+      - "Known exceptions at closing: verified by automated tests with a simulated GitHub, not by a real merge started from JEV; no real production deployment or production migration was run. A compromised jev_runtime role could still write a false ledger row."
+    verified_by: "github-actions:jev-platform-pr-85; codex-review:jev-platform-pr-85; operator-delegation:plt-013-2026-12-24"
 
   - id: PLT-015
     title: "Verifier Agent real execution"
