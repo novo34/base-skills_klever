@@ -1532,12 +1532,23 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-011, PLT-012, FND-011]
+    operator_authorization:
+      authorized_task_id: "PLT-015"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'; the paid live test in jev-staging-demo, capped at CHF 5, was approved separately on 2026-12-25"
+      date: "2026-12-24"
     acceptance:
       - "Verifier independently inspects diff and criteria."
       - "CI/API/DB/browser/E2E evidence is collected."
       - "Incomplete implementation is rejected even if build passes."
+    completion_evidence:
+      - "The verifier agent, separate from the developer, inspected the real diff and every criterion of https://github.com/novo34/jev-staging-demo/pull/1 with anthropic/claude-sonnet-5-6 and returned PASSED, 4 of 4 criteria (criterion 1)."
+      - "GitHub CI evidence was collected in those real runs. Database, API, E2E and Chromium browser evidence comes from an isolated preview of the head: 6 of 6 integration tests with real Docker and PostgreSQL 16 locally, and the same suite without the browser in the workspace-docker job of the platform CI (criterion 2). Implementation: https://github.com/novo34/jev-platform/pull/73 and /pull/78."
+      - "https://github.com/novo34/jev-staging-demo/pull/2, incomplete on purpose with build, tests and CI green, was REJECTED for AC1, AC2 and CC1 (criterion 3)."
+      - "Known exceptions at closing: the preview evidence and the real model were exercised separately, never in one real verification; the browser producer is not run in CI; larger tasks, other providers and a server-hosted runner were not exercised. The runner stays off by default."
+    verified_by: "github-actions:jev-platform-workspace-docker; jev-verifier-run:jev-staging-demo-pr-2-rejected; operator-delegation:plt-015-2026-12-24"
 
   - id: PLT-016
     title: "Multiagent execution runtime"
