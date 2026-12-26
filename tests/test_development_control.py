@@ -55,7 +55,7 @@ def backlog_tasks(
     return tasks
 
 
-def test_completed_plt_014_exposes_plt_013_without_authorizing_its_start():
+def test_completed_plt_013_exposes_plt_015_without_authorizing_its_start():
     tasks = backlog_tasks()
     by_id = {task["id"]: task for task in tasks}
     assert by_id["PLT-010"]["status"] == "DONE"
@@ -69,22 +69,23 @@ def test_completed_plt_014_exposes_plt_013_without_authorizing_its_start():
     assert by_id["PLT-017"]["status"] == "DONE"
     assert by_id["PLT-042"]["status"] == "DONE"
     assert by_id["PLT-014"]["status"] == "DONE"
-    assert by_id["PLT-013"]["status"] == "TODO"
+    assert by_id["PLT-013"]["status"] == "DONE"
+    assert by_id["PLT-015"]["status"] == "TODO"
     decision = next_task_decision(tasks, scope="PLATFORM")
     assert decision.decision == "NEXT_TASK"
-    assert decision.selected_task_id == "PLT-013"
+    assert decision.selected_task_id == "PLT-015"
     assert decision.reason == "first_incomplete_task_is_eligible"
     assert decision.requires_operator_authorization is True
     try:
         assert_start_allowed(
             tasks,
-            requested_task_id="PLT-013",
+            requested_task_id="PLT-015",
             operator_authorized_task_id=None,
         )
     except DevelopmentControlError as exc:
         assert "operator_authorization_required" in str(exc)
         return
-    raise AssertionError("closing PLT-014 must not authorize starting PLT-013")
+    raise AssertionError("closing PLT-013 must not authorize starting PLT-015")
 
 
 def test_cannot_jump_from_next_task_to_later_task():
@@ -195,8 +196,8 @@ def test_done_with_complete_evidence_and_verifier_passes():
 
 def test_token_cost_priority_order_advances_next_task_in_chain():
     # Operator decision 2026-11-17 (novo34/jev-platform#37): token-cost priority.
-    # PLT-052, PLT-040, PLT-041, PLT-017, PLT-042 and PLT-014 are DONE: the chain is complete and PLT-013 follows it.
-    chain = ["PLT-013"]
+    # PLT-052, PLT-040, PLT-041, PLT-017, PLT-042, PLT-014 and PLT-013 are DONE: the chain is complete and PLT-015 follows it.
+    chain = ["PLT-015"]
     tasks = backlog_tasks()
     pending = [t["id"] for t in tasks if t["scope"] == "PLATFORM" and t["status"] != "DONE"]
     assert pending[: len(chain)] == chain
