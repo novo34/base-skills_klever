@@ -1555,79 +1555,151 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-014, PLT-015, FND-013]
+    operator_authorization:
+      authorized_task_id: "PLT-016"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Architect/Developer/Verifier/Integrator can coordinate."
       - "Dependencies and locks are honored."
       - "Parallel work does not overwrite conflicting resources."
+    completion_evidence:
+      - "Architect plan, developer, verifier and integrator hand over a task through recorded steps; the next step is started from the review or by the API (https://github.com/novo34/jev-platform/pull/91, merge 5b8bd7dda6f25c8e34b0f4b4a23c5114a799e6a3) (criterion 1)."
+      - "A step is not queued nor paid until its dependencies succeeded for the plan revision in force, checked when queued and again in the worker (criterion 2, PR 91)."
+      - "PostgreSQL refuses overlapping resources of two active tasks of one repository, migration 0047, when a run is queued and when a commit is reserved (criteria 2 and 3, PR 91)."
+      - "Known exceptions at closing: no two agents were run at once against the real model, Docker, GitHub and Dokploy; automatic chaining is off by default."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-91; codex-review:jev-platform-pr-91; operator-delegation:plt-016-2026-12-24"
 
   - id: PLT-018
     title: "Notification event bus"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-003, FND-016]
+    operator_authorization:
+      authorized_task_id: "PLT-018"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Operational events create notifications automatically."
       - "Notifications link to target task/project/staging review."
+    completion_evidence:
+      - "Operational events create notifications in the same transaction through database triggers, migration 0038 (https://github.com/novo34/jev-platform/pull/71, merge b7a5d815f2ef87ecc252c0fee87ce6d094f17aba) (criterion 1)."
+      - "Each notification exposes its target: task, project or staging review, with project-scoped visibility and per-user read state (criterion 2, PR 71)."
+      - "Deployed to JEV Staging on 2026-12-25; the migrator finished and GET /notifications requires a session. No real operational event was exercised there."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-71; codex-review:jev-platform-pr-71; operator-delegation:plt-018-2026-12-24"
 
   - id: PLT-019
     title: "Dashboard MVP"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-005, PLT-007, PLT-008, PLT-018]
+    operator_authorization:
+      authorized_task_id: "PLT-019"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Shows projects, orders, running/blocked tasks, approvals, staging, costs and attention center."
       - "UI consumes API/read models rather than recomputing business state."
+    completion_evidence:
+      - "The initial screen shows projects, orders, running and blocked tasks, approvals, staging, costs and the attention center (https://github.com/novo34/jev-platform/pull/72, merge 6a39be87d2568f9d1f4649a43c4202cf28ed489f) (criterion 1)."
+      - "GET /dashboard counts, groups and decides states in the server; the web client only renders them (criterion 2, PR 72)."
+      - "Checked in Chrome at 1280 and 375 px with fictitious data and deployed to JEV Staging on 2026-12-25. Known exceptions at closing: not checked signed in on staging, with a screen reader or in other browsers."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-72; codex-review:jev-platform-pr-72; operator-delegation:plt-019-2026-12-24"
 
   - id: PLT-020
     title: "Project Control Center UI"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-019]
+    operator_authorization:
+      authorized_task_id: "PLT-020"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Project overview exposes orders, requirements, tasks, GitHub, agents, quality, costs and activity."
       - "Espacore and Nuvurent can be managed independently."
+    completion_evidence:
+      - "The project screen shows orders, requirements, tasks, GitHub, agents, quality, costs and activity (https://github.com/novo34/jev-platform/pull/89, merge afe7378453fa1f785e1927394001f164a65b9cbb) (criterion 1)."
+      - "Two projects named Espacore and Nuvurent are operated separately, without crossed data, in API and Chrome tests (criterion 2, PR 89)."
+      - "Known exceptions at closing: both projects are synthetic, the real ones are not connected yet (PLT-036 and PLT-037); not checked with a screen reader."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-89; codex-review:jev-platform-pr-89; operator-delegation:plt-020-2026-12-24"
 
   - id: PLT-021
     title: "Human approval and staging review UI"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-012, PLT-019, FND-029]
+    operator_authorization:
+      authorized_task_id: "PLT-021"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Reviewer sees exact staging URL, verification report and changes."
       - "Approve, request changes and reject are available."
       - "Production merge button cannot bypass required evidence."
+    completion_evidence:
+      - "The review shows the exact staging URL and commit, the verification report and the changed files (https://github.com/novo34/jev-platform/pull/75, merge 2862ed4a5b66d2b8485476a1accf6d613fea82cb) (criterion 1)."
+      - "Approve, request changes and reject are bound to the deployment and commit shown; a stale one is refused (criterion 2, PR 75)."
+      - "The production button uses GITHUB_MERGE_PR without relaxing a check; a direct request without the required evidence is refused by test (criterion 3, PR 75 and https://github.com/novo34/jev-platform/pull/85)."
+      - "Known exceptions at closing: the full path to a real production merge has not been exercised (PLT-035)."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-75; codex-review:jev-platform-pr-75; operator-delegation:plt-021-2026-12-24"
 
   - id: PLT-022
     title: "Quality Center UI and ingestion"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-015, PLT-019, FND-018]
+    operator_authorization:
+      authorized_task_id: "PLT-022"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Requirement-to-code-to-test-to-verification matrix is visible."
       - "Unverified/missing/failed requirements are filterable."
+    completion_evidence:
+      - "The Quality screen shows the requirement, code, test and verification matrix (https://github.com/novo34/jev-platform/pull/88, merge ecc6f5b47cc99b9a82df8057ce0ef8a9ba4613c5) (criterion 1)."
+      - "Requirements are filtered by state, unverified, missing and failed included, with counts computed in the server (criterion 2, PR 88)."
+      - "Known exceptions at closing: tested with fictitious data; not checked with a screen reader."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-88; codex-review:jev-platform-pr-88; operator-delegation:plt-022-2026-12-24"
 
   - id: PLT-023
     title: "Cost Center and reporting"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-003, PLT-009, PLT-019]
+    operator_authorization:
+      authorized_task_id: "PLT-023"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Costs by project/order/task/provider/model/period are available."
       - "Project report can be generated from canonical data."
+    completion_evidence:
+      - "GET /costs groups by project, order, task, provider, model, day or month, with a CSV export (https://github.com/novo34/jev-platform/pull/84, merge c4bc3a0909630491aa4b4e346aaddfa0aa7a3abd) (criterion 1)."
+      - "GET /projects/:projectId/report builds the project report from the canonical tables (criterion 2, PR 84)."
+      - "Known exceptions at closing: performance with a large volume and opening the CSV in a spreadsheet were not checked."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-84; codex-review:jev-platform-pr-84; operator-delegation:plt-023-2026-12-24"
 
   - id: PLT-024
     title: "Command Center production implementation"
