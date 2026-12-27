@@ -2140,7 +2140,7 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on:
       - PLT-009
       - PLT-010
@@ -2159,9 +2159,21 @@ tasks:
       - PLT-046
       - PLT-048
       - PLT-049
+    operator_authorization:
+      authorized_task_id: "PLT-035"
+      source: "chat"
+      decision: "Pilot on novo34/jev-staging-demo with at most 5 CHF ('Sí, autorizo la prueba'), its DNS record and branch protection ('Sí, ambas cosas') and the change itself ('Apruebo')"
+      date: "2026-12-27"
     acceptance:
       - "A controlled test repo completes order -> branch -> implementation -> tests -> PR -> verification -> staging -> human approval -> selective main promotion."
       - "Costs, audit and traceability are visible."
+    completion_evidence:
+      - "With real GitHub, Anthropic, Docker and Dokploy, one order produced branch, commit 17767d07ae4b12ed9c7af6172430f77e77e0c16f, tests and pull request; another agent verified it with a signed report, that commit was deployed to staging, the operator approved it, and only that pull request reached main as 297381fd307695db944f9bc5ceebb64f774e0ff5 (https://github.com/novo34/jev-staging-demo/pull/5) (criterion 1)."
+      - "The product shows 0.214292 CHF in 13 model calls broken down by task, 27 audit events of the task and the requirement linked to task, code, test and evidence (criterion 2)."
+      - "The pilot found five defects, fixed in https://github.com/novo34/jev-platform/pull/103, 104, 105 and 106; two earlier attempts were rejected by the verifier because of them and discarded."
+      - "The operator gave the approval in the chat for that exact change and the assistant pressed the button on their behalf; the decision records it."
+      - "Known exceptions at closing: JEV and its agents ran on the operator's computer, not on the server; organization, user and GitHub connection were seeded by SQL, so the GitHub authorization callback was not exercised; one small R1 change without migrations, production deployment or rollback."
+    verified_by: "live-pilot:jev-staging-demo-pr-5; github-actions:platform-ci:jev-platform-pr-103-106; codex-review:jev-platform-pr-103-106; operator-approval:plt-035-2026-12-27"
 
   - id: PLT-036
     title: "Espacore pilot activation"

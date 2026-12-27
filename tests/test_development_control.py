@@ -96,22 +96,23 @@ def test_completed_plt_049_exposes_plt_035_without_authorizing_its_start():
     assert by_id["PLT-047"]["status"] == "DONE"
     assert by_id["PLT-048"]["status"] == "DONE"
     assert by_id["PLT-049"]["status"] == "DONE"
-    assert by_id["PLT-035"]["status"] == "TODO"
+    assert by_id["PLT-035"]["status"] == "DONE"
+    assert by_id["PLT-036"]["status"] == "TODO"
     decision = next_task_decision(tasks, scope="PLATFORM")
     assert decision.decision == "NEXT_TASK"
-    assert decision.selected_task_id == "PLT-035"
+    assert decision.selected_task_id == "PLT-036"
     assert decision.reason == "first_incomplete_task_is_eligible"
     assert decision.requires_operator_authorization is True
     try:
         assert_start_allowed(
             tasks,
-            requested_task_id="PLT-035",
+            requested_task_id="PLT-036",
             operator_authorized_task_id=None,
         )
     except DevelopmentControlError as exc:
         assert "operator_authorization_required" in str(exc)
         return
-    raise AssertionError("closing PLT-049 must not authorize starting PLT-035")
+    raise AssertionError("closing PLT-035 must not authorize starting PLT-036")
 
 
 def test_cannot_jump_from_next_task_to_later_task():
@@ -152,10 +153,10 @@ def test_exact_next_task_can_be_authorized():
 def test_later_active_task_is_invalid_even_if_dependencies_are_met():
     tasks = copy.deepcopy(backlog_tasks())
     by_id = {task["id"]: task for task in tasks}
-    by_id["PLT-036"]["status"] = "IN_PROGRESS"
+    by_id["PLT-037"]["status"] = "IN_PROGRESS"
     decision = next_task_decision(tasks)
     assert decision.decision == "INVALID"
-    assert "PLT-036" in decision.unauthorized_active_tasks
+    assert "PLT-037" in decision.unauthorized_active_tasks
 
 
 def test_blocked_first_task_prevents_later_execution():
@@ -222,8 +223,8 @@ def test_done_with_complete_evidence_and_verifier_passes():
 
 def test_token_cost_priority_order_advances_next_task_in_chain():
     # Operator decision 2026-11-17 (novo34/jev-platform#37): token-cost priority.
-    # PLT-052, PLT-040, PLT-041, PLT-017, PLT-042, PLT-014, PLT-013, PLT-015, PLT-016 and PLT-018 to PLT-034 and PLT-043 to PLT-049 are DONE: the chain is complete and PLT-035 follows it.
-    chain = ["PLT-035"]
+    # PLT-052, PLT-040, PLT-041, PLT-017, PLT-042, PLT-014, PLT-013, PLT-015, PLT-016 and PLT-018 to PLT-034 and PLT-043 to PLT-049 and PLT-035 are DONE: the chain is complete and PLT-036 follows it.
+    chain = ["PLT-036"]
     tasks = backlog_tasks()
     pending = [t["id"] for t in tasks if t["scope"] == "PLATFORM" and t["status"] != "DONE"]
     assert pending[: len(chain)] == chain
