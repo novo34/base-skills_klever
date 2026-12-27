@@ -1706,133 +1706,434 @@ tasks:
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-005, FND-019, FND-020]
+    operator_authorization:
+      authorized_task_id: "PLT-024"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Natural-language administrative commands resolve to explicit actions."
       - "Ambiguous or sensitive commands require confirmation."
       - "All execution remains authorized and audited."
+    completion_evidence:
+      - "A sentence becomes an explicit action or a question, with fixed Spanish rules and the model only for the rest (https://github.com/novo34/jev-platform/pull/92, merge 9c2799586da39d5fa28fd2d244d03f9b05783562) (criterion 1)."
+      - "Pause, resume, new order and budget need a confirmation bound to a stored single-use proposal that expires; ambiguous sentences are answered with a question (criterion 2, PR 92)."
+      - "Permission and shown state are checked again on execution, and proposal, confirmation, rejection and execution are audited (criterion 3, PR 92)."
+      - "Deployed to JEV Staging on 2026-12-26; the migrator finished and the route requires a session."
+      - "Known exceptions at closing: not exercised with a real model nor signed in on staging."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-92; codex-review:jev-platform-pr-92; operator-delegation:plt-024-2026-12-24"
 
   - id: PLT-025
     title: "Multimodal Intake service"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-005, FND-021]
+    operator_authorization:
+      authorized_task_id: "PLT-025"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Receives text, image, screenshot, file and links."
       - "Attachment roles are preserved."
       - "Visual requests become structured work orders."
+    completion_evidence:
+      - "An order takes text, images, screenshots, files and links, stored immutably with type by signature and limits, migration 0050 (https://github.com/novo34/jev-platform/pull/94, merge c0bd3651c3f36447302fe32b8e9ebc1dd8523552) (criterion 1)."
+      - "Every attachment keeps the role chosen by the person; none is guessed (criterion 2, PR 94)."
+      - "Visual requests are validated with the rules of orders/visual_policy.py and become structured work orders with a declared context budget (criterion 3, PR 94)."
+      - "Known exceptions at closing: links are stored and never fetched, there is no antivirus, and it was not exercised with a real model."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-94; codex-review:jev-platform-pr-94; operator-delegation:plt-025-2026-12-24"
 
   - id: PLT-026
     title: "Telegram channel adapter"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P2
-    status: TODO
+    status: DONE
     depends_on: [PLT-025, FND-022]
+    operator_authorization:
+      authorized_task_id: "PLT-026"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Telegram messages/attachments enter Multimodal Intake."
       - "Replies can surface order status and staging review link."
       - "Channel cannot bypass authorization/confirmation."
+    completion_evidence:
+      - "Telegram messages and attachments of a linked person become orders through the same intake and limits as the panel, migration 0054 (https://github.com/novo34/jev-platform/pull/98, merge 4ec29fb7f3b5921564cda7ee1a2839084daffaa5) (criterion 1)."
+      - "Replies carry the order status and the link to its staging review (criterion 2, PR 98)."
+      - "The channel acts with the permissions of the linked user, and sensitive orders need the same stored single-use confirmation as the panel (criterion 3, PR 98)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: off until its variables are set; not exercised with a real Telegram account."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-98; codex-review:jev-platform-pr-98-earlier-commits; independent-review-agent:jev-platform-pr-98; operator-delegation:plt-026-2026-12-24"
 
   - id: PLT-027
     title: "WhatsApp channel adapter"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P2
-    status: TODO
+    status: DONE
     depends_on: [PLT-025, FND-022]
+    operator_authorization:
+      authorized_task_id: "PLT-027"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "WhatsApp messages/attachments enter Multimodal Intake."
       - "Replies can surface order status and staging review link."
       - "Channel cannot bypass authorization/confirmation."
+    completion_evidence:
+      - "WhatsApp messages and attachments of a linked person become orders through the same intake and limits as the panel, migration 0054 (https://github.com/novo34/jev-platform/pull/98, merge 4ec29fb7f3b5921564cda7ee1a2839084daffaa5) (criterion 1)."
+      - "Replies carry the order status and the link to its staging review (criterion 2, PR 98)."
+      - "The channel acts with the permissions of the linked user, and sensitive orders need the same stored single-use confirmation as the panel (criterion 3, PR 98)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: off until its variables are set; not exercised with a real WhatsApp account."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-98; codex-review:jev-platform-pr-98-earlier-commits; independent-review-agent:jev-platform-pr-98; operator-delegation:plt-027-2026-12-24"
 
   - id: PLT-028
     title: "Image generation/edit workflow integration"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-025, FND-023]
+    operator_authorization:
+      authorized_task_id: "PLT-028"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "A user can provide an original image and request a generated/edited replacement."
       - "Generated asset is linked to the task and applied to the target branch."
       - "Result is reviewed in staging."
+    completion_evidence:
+      - "An order takes an original image and asks for a generated or edited replacement within the project budget, migration 0052 (https://github.com/novo34/jev-platform/pull/97, merge 970009dd9ad420e5a1d09eaa41911dc6fffc80b2) (criterion 1)."
+      - "The image is linked to its task, a person accepts it, and only then it is committed to the task branch, inside the resources of its step and reserved like a developer run (criterion 2, PR 97)."
+      - "The commit follows the same verification, staging and human approval as code (criterion 3, PR 97)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: no image model is configured, so it was not exercised with a real provider nor compared on a real staging."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-97; codex-review:jev-platform-pr-97-earlier-commits; independent-review-agent:jev-platform-pr-97; operator-delegation:plt-028-2026-12-24"
 
   - id: PLT-029
     title: "Screenshot-reference UI redesign workflow"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-025, FND-023]
+    operator_authorization:
+      authorized_task_id: "PLT-029"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Current screenshot and style/reference screenshot are distinguishable."
       - "UI task includes explicit target section/component."
       - "Result is deployed to staging for manual comparison."
+    completion_evidence:
+      - "The current screenshot and the style reference keep distinct roles up to the agent (https://github.com/novo34/jev-platform/pull/97, merge 970009dd9ad420e5a1d09eaa41911dc6fffc80b2) (criterion 1)."
+      - "A UI redesign order requires its target section or component (criterion 2, PR 97)."
+      - "The result reaches staging through the ordinary circuit, where a person compares it before approving (criterion 3, PR 97)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: not exercised with a real vision model nor compared on a real staging."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-97; codex-review:jev-platform-pr-97-earlier-commits; independent-review-agent:jev-platform-pr-97; operator-delegation:plt-029-2026-12-24"
 
   - id: PLT-030
     title: "Audit persistence and immutable access"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-003, FND-017]
+    operator_authorization:
+      authorized_task_id: "PLT-030"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Audit events persist append-only."
       - "Development agents cannot mutate/delete audit history."
       - "Audit is queryable by project/task/action."
+    completion_evidence:
+      - "Migration 0040 rejects UPDATE, DELETE and TRUNCATE on audit_events for every role (https://github.com/novo34/jev-platform/pull/74, merge 1066448014d191641652ca66692ffc18af61e89f) (criterion 1)."
+      - "The application roles can only insert and read; CI checks those privileges on every change (criterion 2, PR 74)."
+      - "GET /audit filters by project, task, action, actor and date within the permissions of the caller (criterion 3, PR 74)."
+      - "Known exceptions at closing: the owner of the database can disable the triggers, and 403 refusals outside the control plane are not audited."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-74; codex-review:jev-platform-pr-74; operator-delegation:plt-030-2026-12-24"
 
   - id: PLT-031
     title: "Observability and operational metrics"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-002, PLT-006]
+    operator_authorization:
+      authorized_task_id: "PLT-031"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Structured logs exist for API, workers and agents."
       - "Core latency/error/job/cost metrics are exposed."
       - "Correlation/request/task IDs propagate across services."
+    completion_evidence:
+      - "API, worker and agents write structured JSON logs without request bodies or free error text (https://github.com/novo34/jev-platform/pull/77, merge f769a8a602de87c1df70aba568b64995fa377386) (criterion 1)."
+      - "GET /metrics exposes latency, errors, queue, jobs, runs and cost to the ADMIN of the organization (criterion 2, PR 77)."
+      - "One request id travels to the job, run, GitHub operations, audit and logs (criterion 3, PR 77)."
+      - "Known exceptions at closing: API latency and errors live in memory and are lost on restart; there is no Prometheus format."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-77; codex-review:jev-platform-pr-77; operator-delegation:plt-031-2026-12-24"
 
   - id: PLT-032
     title: "Secrets management"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-002]
+    operator_authorization:
+      authorized_task_id: "PLT-032"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Provider/GitHub/hosting credentials are outside repo."
       - "Workers receive only scoped secrets."
       - "Production secrets never enter development workspaces."
       - "Authorized users can configure, rotate, delete and test provider credentials from JEV UI without exposing the full secret after submission."
       - "Secret metadata is persisted separately from encrypted secret material; audit records who changed a credential without logging its value."
+    completion_evidence:
+      - "Credentials live outside the repository and CI rejects .env files and recognizable secrets (https://github.com/novo34/jev-platform/pull/76, merge 8d01e92194d31d5bb9d556854fc18310ec52c6d2) (criterion 1)."
+      - "A runner gets one provider key for one running job and refuses to start with the master key (https://github.com/novo34/jev-platform/pull/81, merge 0391c907cf9ed6092c71246db22518c8a98164f7) (criterion 2)."
+      - "Workspaces do not inherit the environment of the worker, and tests check it (criterion 3, PR 76)."
+      - "Settings configure, rotate, delete and test provider credentials without showing them again (criterion 4, PR 76)."
+      - "Migration 0041 keeps the encrypted material apart from its metadata; the audit records who changed it and never its value (criterion 5, PR 76)."
+      - "Known exceptions at closing: going back past migration 0041 needs the SQL documented in docs/MODEL_GATEWAY.md."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-81; codex-review:jev-platform-pr-81; operator-delegation:plt-032-2026-12-24"
 
   - id: PLT-033
     title: "Security hardening and threat review"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P0
-    status: TODO
+    status: DONE
     depends_on: [PLT-004, PLT-010, PLT-011, PLT-032]
+    operator_authorization:
+      authorized_task_id: "PLT-033"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "Authz bypass, tenant leakage, secret leakage and command injection are tested."
       - "Critical findings block release."
+    completion_evidence:
+      - "Tests cover authorization bypass, tenant leakage, secret leakage and command injection, and every route must be classified (https://github.com/novo34/jev-platform/pull/90, merge ecbe922832f3af27a0a31ff995f7bdd5e4f02bba) (criterion 1)."
+      - "CI fails with an open critical or high finding in docs/security/findings.json (criterion 2, PR 90)."
+      - "Known exceptions at closing: SEC-008 and SEC-009 stay open as medium and were not accepted on behalf of the owner; the jev_runner role is not created on the server, and the agents stay off until it is."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-90; codex-review:jev-platform-pr-90; operator-delegation:plt-033-2026-12-24"
 
   - id: PLT-034
     title: "Backup, recovery and rollback"
     scope: PLATFORM
     target_repo: "novo34/jev-platform"
     priority: P1
-    status: TODO
+    status: DONE
     depends_on: [PLT-003, PLT-012, PLT-013]
+    operator_authorization:
+      authorized_task_id: "PLT-034"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
     acceptance:
       - "DB backup/restore procedure exists."
       - "Failed deployments can rollback."
       - "Rollback events are audited."
+    completion_evidence:
+      - "deploy/staging/db-backup.sh makes and restores a checked copy, with the procedure in docs/BACKUP_RECOVERY.md (https://github.com/novo34/jev-platform/pull/87, merge 424a5d666b583a4ff5499710ec640ee4874e33d9) (criterion 1)."
+      - "ROLLBACK_STAGING returns staging to the previous version (criterion 2, PR 87)."
+      - "The request and the result of a rollback are audited (criterion 3, PR 87)."
+      - "Known exceptions at closing: proven on a disposable database and a simulated Dokploy, not on the real server."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-87; codex-review:jev-platform-pr-87; operator-delegation:plt-034-2026-12-24"
+
+  - id: PLT-043
+    title: "Artifact conversation and living documentation workspace"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P1
+    status: DONE
+    depends_on: [PLT-019, PLT-040, FND-050, FND-051]
+    operator_authorization:
+      authorized_task_id: "PLT-043"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "PRD, SPEC, ROADMAP, ADR, plans and evidence have versioned review surfaces."
+      - "Comments bind to exact artifact revisions/selectors."
+      - "APPROVE, REQUEST_CHANGES and REJECT are explicit authorized transitions."
+      - "Documentation impact/drift is visible and release-blocking when critical."
+    completion_evidence:
+      - "PRD, SPEC, ROADMAP and ADR have versioned review surfaces, and plans and evidence are read from their own tables, migration 0051 (https://github.com/novo34/jev-platform/pull/95, merge 3709e46bced65dc01bb6b694c5b711f5011cff52) (criterion 1)."
+      - "Comments are append-only and bound to the exact version, its hash and the selected part (criterion 2, PR 95)."
+      - "Approving, requesting changes and rejecting are explicit authorized decisions; a new version leaves the old decision behind (criterion 3, PR 95)."
+      - "An unresolved critical impact stops approval and merge in the API and in the database (criterion 4, PR 95)."
+      - "Known exceptions at closing: a person records the impact; without one the panel says it was not evaluated and does not block."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-95; codex-review:jev-platform-pr-95; operator-delegation:plt-043-2026-12-24"
+
+  - id: PLT-044
+    title: "Requirement Graph and decision ledger persistence"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P0
+    status: DONE
+    depends_on: [PLT-003, PLT-008, PLT-030, FND-052, FND-053]
+    operator_authorization:
+      authorized_task_id: "PLT-044"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Requirement Graph persists Goal -> PRD -> SPEC -> ADR -> Roadmap -> Task -> Code -> Test -> Evidence -> Release trace."
+      - "Impact traversal and missing trace detection work."
+      - "Decision records are append-only, scoped and supersession-safe."
+      - "Quality Center can consume canonical graph state."
+    completion_evidence:
+      - "Migration 0045 stores goals, PRD, ADR and phases with their relations, and derives requirements, tasks, commits, verifications and deployments when read (https://github.com/novo34/jev-platform/pull/86, merge 5dcba4eb1fd48662cedda2e65da774095e04b044) (criterion 1)."
+      - "Impact traversal is safe against cycles, and missing, failed and unverified links are listed (criterion 2, PR 86)."
+      - "Decisions are immutable, scoped and superseded only once (criterion 3, PR 86)."
+      - "The quality center reads that state (criterion 4, https://github.com/novo34/jev-platform/pull/88)."
+      - "Known exceptions at closing: nodes and relations cannot be deleted, and it was not exercised with large volumes."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-86; codex-review:jev-platform-pr-86; operator-delegation:plt-044-2026-12-24"
+
+  - id: PLT-045
+    title: "Skill health and evidence-based learning runtime"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P1
+    status: DONE
+    depends_on: [PLT-023, PLT-030, PLT-044, FND-054, FND-055, FND-056]
+    operator_authorization:
+      authorized_task_id: "PLT-045"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Skill activation/success/false-activation/missed-activation/cost/latency/correction/overlap metrics persist."
+      - "LearningCandidate preserves scope, confidence, evidence, contradictions and source events."
+      - "ImprovementCandidate generation cannot directly mutate production skills/policies."
+    completion_evidence:
+      - "Skill metrics come from real runs and costs, and what was not measured shows as no data, migration 0053 (https://github.com/novo34/jev-platform/pull/96, merge e681dbb15a6b5304156637921532e11b130e74a3) (criterion 1)."
+      - "A learning candidate keeps scope, confidence, evidence, contradictions and source events, which the database checks (criterion 2, PR 96)."
+      - "No route nor privilege lets an improvement proposal change skills or policies, and a test proves it (criterion 3, PR 96)."
+      - "Known exceptions at closing: not exercised with real usage data."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-96; codex-review:jev-platform-pr-96; operator-delegation:plt-045-2026-12-24"
+
+  - id: PLT-046
+    title: "Replay corpus and counterfactual evaluation runtime"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P0
+    status: DONE
+    depends_on: [PLT-015, PLT-045, FND-057, FND-058]
+    operator_authorization:
+      authorized_task_id: "PLT-046"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Versioned replay corpus executes baseline and candidate on the same scenarios."
+      - "Quality, safety, cost, latency, corrections and completion are compared."
+      - "Critical safety/quality regression vetoes promotion."
+      - "Evaluation reports are reproducible and immutable enough for audit."
+    completion_evidence:
+      - "A versioned corpus runs baseline and candidate on the same scenarios, migration 0055 (https://github.com/novo34/jev-platform/pull/99, merge 2a61651c4ebc402b3f507f1c62a99ca116f1dc03) (criterion 1)."
+      - "Quality, safety, cost, latency, corrections and completion are compared (criterion 2, PR 99)."
+      - "A critical safety or quality regression vetoes the promotion (criterion 3, PR 99)."
+      - "Reports are append-only and keep what is needed to repeat them (criterion 4, PR 99)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: off unless JEV_EVALUATION_RUNNER=1, and not exercised with a real model."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-99; codex-review:jev-platform-pr-99-earlier-commits; independent-review-agent:jev-platform-pr-99; operator-delegation:plt-046-2026-12-24"
+
+  - id: PLT-047
+    title: "Supervised self-improvement canary runtime"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P1
+    status: DONE
+    depends_on: [PLT-046, PLT-033, PLT-034, FND-059]
+    operator_authorization:
+      authorized_task_id: "PLT-047"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Self-improvement is classified R4."
+      - "Proposal -> review -> benchmark -> human approval -> isolated canary -> monitor -> promote/rollback is enforced."
+      - "Protected controls cannot be weakened by a candidate."
+      - "Failed canary forces rollback and emits audit/evidence."
+    completion_evidence:
+      - "Every release event of an improvement is R4 whatever it declared, enforced by the database (https://github.com/novo34/jev-platform/pull/99, merge 2a61651c4ebc402b3f507f1c62a99ca116f1dc03) (criterion 1)."
+      - "The database enforces the order proposal, review, benchmark, human approval, isolated canary, monitoring and promotion or rollback (criterion 2, PR 99)."
+      - "A candidate cannot weaken the protected controls (criterion 3, PR 99)."
+      - "A failed canary forces its rollback with a notice and audit evidence (criterion 4, PR 99)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge."
+      - "Known exceptions at closing: not exercised with a real canary."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-99; codex-review:jev-platform-pr-99-earlier-commits; independent-review-agent:jev-platform-pr-99; operator-delegation:plt-047-2026-12-24"
+
+  - id: PLT-048
+    title: "Repository hygiene and reuse engine"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P0
+    status: DONE
+    depends_on: [PLT-011, PLT-014, PLT-015, FND-060, FND-061, FND-062, FND-063, FND-064]
+    operator_authorization:
+      authorized_task_id: "PLT-048"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Task diffs produce hygiene/reuse/cleanup evidence."
+      - "Duplicate/unjustified new surfaces, abandoned replaced code and temporary artifacts can block completion."
+      - "Dynamic/reflection/config-driven candidates are never auto-deleted solely from static absence."
+      - "Repository cleanup debt baseline/delta is visible and cannot silently regress."
+    completion_evidence:
+      - "The verification of a change records hygiene, reuse and cleanup evidence without running repository code, migration 0048 (https://github.com/novo34/jev-platform/pull/93, merge 51c3fd2d4203f76475405349a73f20b84d6e23b1) (criterion 1)."
+      - "Temporary files, duplicates, abandoned code and unjustified new surfaces block completion until fixed or justified by an ADMIN (criterion 2, PR 93)."
+      - "Nothing is ever deleted automatically (criterion 3, PR 93)."
+      - "The cleanup debt baseline and its change are immutable and visible, and a regression blocks (criterion 4, PR 93)."
+      - "Known exceptions at closing: not exercised on a real third-party repository."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-93; codex-review:jev-platform-pr-93; operator-delegation:plt-048-2026-12-24"
+
+  - id: PLT-049
+    title: "Adaptive engineering observability and control center"
+    scope: PLATFORM
+    target_repo: "novo34/jev-platform"
+    priority: P1
+    status: DONE
+    depends_on: [PLT-022, PLT-043, PLT-044, PLT-045, PLT-048]
+    operator_authorization:
+      authorized_task_id: "PLT-049"
+      source: "chat"
+      decision: "general delegation to finish JEV development: 'estas autorizado a terminar el desarrollo de JEV sin mi intervencion a menos que lo requieras'"
+      date: "2026-12-24"
+    acceptance:
+      - "Project Control Center surfaces intent depth, blueprint revision, context status, adaptive workflow, trace, hygiene and skill health."
+      - "Operators can inspect improvement proposals/evaluations without granting auto-promotion authority."
+      - "Attention Center includes adaptive blockers such as missing context, stale plan, hygiene regression and failed canary."
+    completion_evidence:
+      - "The project page shows intent depth, plan revision, context, workflow, trace, hygiene and skill health (https://github.com/novo34/jev-platform/pull/100, merge b872cdf2120cb1c3b88da9b2f8c3038f96fce0a2) (criterion 1)."
+      - "Proposals and evaluations can be read without the authority to promote them (criterion 2, PR 100)."
+      - "The attention center includes missing or stale context, unclear intent, stale plan, hygiene and failed canary (criterion 3, PR 100)."
+      - "Codex reviewed earlier commits of the PR and its findings were fixed; it had no quota left for the last commit, which an independent review agent read after the merge; the one display defect it found was fixed in https://github.com/novo34/jev-platform/pull/102."
+      - "Known exceptions at closing: not checked with a screen reader nor large volumes."
+    verified_by: "github-actions:platform-ci:jev-platform-pr-100; codex-review:jev-platform-pr-100-earlier-commits; independent-review-agent:jev-platform-pr-100; operator-delegation:plt-049-2026-12-24"
 
   - id: PLT-035
     title: "End-to-end pilot repository"
@@ -1896,95 +2197,6 @@ tasks:
       - "JEV may work on its own repository only under highest-risk policy."
       - "Independent verifier and human approval are mandatory."
       - "Rollback path is proven before activation."
-
-  - id: PLT-043
-    title: "Artifact conversation and living documentation workspace"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P1
-    status: TODO
-    depends_on: [PLT-019, PLT-040, FND-050, FND-051]
-    acceptance:
-      - "PRD, SPEC, ROADMAP, ADR, plans and evidence have versioned review surfaces."
-      - "Comments bind to exact artifact revisions/selectors."
-      - "APPROVE, REQUEST_CHANGES and REJECT are explicit authorized transitions."
-      - "Documentation impact/drift is visible and release-blocking when critical."
-
-  - id: PLT-044
-    title: "Requirement Graph and decision ledger persistence"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P0
-    status: TODO
-    depends_on: [PLT-003, PLT-008, PLT-030, FND-052, FND-053]
-    acceptance:
-      - "Requirement Graph persists Goal -> PRD -> SPEC -> ADR -> Roadmap -> Task -> Code -> Test -> Evidence -> Release trace."
-      - "Impact traversal and missing trace detection work."
-      - "Decision records are append-only, scoped and supersession-safe."
-      - "Quality Center can consume canonical graph state."
-
-  - id: PLT-045
-    title: "Skill health and evidence-based learning runtime"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P1
-    status: TODO
-    depends_on: [PLT-023, PLT-030, PLT-044, FND-054, FND-055, FND-056]
-    acceptance:
-      - "Skill activation/success/false-activation/missed-activation/cost/latency/correction/overlap metrics persist."
-      - "LearningCandidate preserves scope, confidence, evidence, contradictions and source events."
-      - "ImprovementCandidate generation cannot directly mutate production skills/policies."
-
-  - id: PLT-046
-    title: "Replay corpus and counterfactual evaluation runtime"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P0
-    status: TODO
-    depends_on: [PLT-015, PLT-045, FND-057, FND-058]
-    acceptance:
-      - "Versioned replay corpus executes baseline and candidate on the same scenarios."
-      - "Quality, safety, cost, latency, corrections and completion are compared."
-      - "Critical safety/quality regression vetoes promotion."
-      - "Evaluation reports are reproducible and immutable enough for audit."
-
-  - id: PLT-047
-    title: "Supervised self-improvement canary runtime"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P1
-    status: TODO
-    depends_on: [PLT-046, PLT-033, PLT-034, FND-059]
-    acceptance:
-      - "Self-improvement is classified R4."
-      - "Proposal -> review -> benchmark -> human approval -> isolated canary -> monitor -> promote/rollback is enforced."
-      - "Protected controls cannot be weakened by a candidate."
-      - "Failed canary forces rollback and emits audit/evidence."
-
-  - id: PLT-048
-    title: "Repository hygiene and reuse engine"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P0
-    status: TODO
-    depends_on: [PLT-011, PLT-014, PLT-015, FND-060, FND-061, FND-062, FND-063, FND-064]
-    acceptance:
-      - "Task diffs produce hygiene/reuse/cleanup evidence."
-      - "Duplicate/unjustified new surfaces, abandoned replaced code and temporary artifacts can block completion."
-      - "Dynamic/reflection/config-driven candidates are never auto-deleted solely from static absence."
-      - "Repository cleanup debt baseline/delta is visible and cannot silently regress."
-
-  - id: PLT-049
-    title: "Adaptive engineering observability and control center"
-    scope: PLATFORM
-    target_repo: "novo34/jev-platform"
-    priority: P1
-    status: TODO
-    depends_on: [PLT-022, PLT-043, PLT-044, PLT-045, PLT-048]
-    acceptance:
-      - "Project Control Center surfaces intent depth, blueprint revision, context status, adaptive workflow, trace, hygiene and skill health."
-      - "Operators can inspect improvement proposals/evaluations without granting auto-promotion authority."
-      - "Attention Center includes adaptive blockers such as missing context, stale plan, hygiene regression and failed canary."
 
   - id: PLT-039
     title: "MVP release readiness"
